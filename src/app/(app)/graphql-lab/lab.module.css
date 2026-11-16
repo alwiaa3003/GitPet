@@ -1,0 +1,89 @@
+.toc ol {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: var(--space-1) var(--space-6);
+  padding-left: var(--space-5);
+  font-weight: 700;
+  font-size: var(--text-sm);
+}
+
+.lessons {
+  display: grid;
+  gap: var(--space-6);
+  margin-top: var(--space-6);
+}
+
+.lesson {
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-6);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  scroll-margin-top: 80px;
+  min-width: 0;
+}
+
+.lesson h2 {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.num {
+  display: inline-grid;
+  place-items: center;
+  min-width: 38px;
+  height: 32px;
+  border-radius: var(--radius-sm);
+  background: var(--sage-100);
+  color: var(--sage-700);
+  font-family: var(--font-display);
+  font-size: var(--text-base);
+}
+
+.lesson p,
+.list {
+  max-width: 75ch;
+}
+
+.list {
+  display: grid;
+  gap: var(--space-2);
+  padding-left: var(--space-5);
+  color: var(--color-text-muted);
+}
+
+.pair {
+  display: grid;
+  gap: var(--space-3);
+}
+
+@media (min-width: 760px) {
+  .pair {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.errors {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: var(--space-3);
+}
+
+.errorCard {
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--cream-100);
+  border: 1px solid var(--color-border);
+}
+
+.errorCard h3 {
+  font-size: var(--text-base);
+  margin-bottom: var(--space-1);
+}
+
+.errorCard p {
+  font-size: var(--text-sm);
+}

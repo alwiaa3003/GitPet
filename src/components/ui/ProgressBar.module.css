@@ -1,0 +1,31 @@
+.bar {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 2px;
+  padding: 3px;
+  height: 18px;
+  border: 2px solid var(--brown-300);
+  border-radius: 6px;
+  background: var(--cream-100);
+}
+
+.bar span {
+  border-radius: 1px;
+}
+
+.off {
+  background: transparent;
+}
+
+.sage .on {
+  background: var(--sage-500);
+}
+
+.peach .on {
+  background: var(--peach-500);
+}
+
+.gold .on {
+  background: var(--gold-500);
+}

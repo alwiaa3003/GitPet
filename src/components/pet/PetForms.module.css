@@ -1,0 +1,102 @@
+.form {
+  display: grid;
+  gap: var(--space-3);
+  justify-items: start;
+}
+
+.form > .field,
+.fieldset {
+  width: 100%;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.row .input {
+  flex: 1 1 200px;
+  width: auto;
+}
+
+.fieldset {
+  border: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-3);
+}
+
+.options {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+  gap: var(--space-2);
+}
+
+.option input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.optionCard {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-1);
+  padding: var(--space-3) var(--space-2);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--cream-50);
+  font-size: var(--text-xs);
+  font-weight: 800;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color var(--duration-base), background-color var(--duration-base);
+}
+
+.option input:checked + .optionCard {
+  border-color: var(--sage-500);
+  background: var(--sage-50);
+  box-shadow: 0 3px 0 var(--sage-300);
+}
+
+.option input:focus-visible + .optionCard {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.ok {
+  color: var(--color-success);
+  font-weight: 700;
+  font-size: var(--text-sm);
+}
+
+.error {
+  color: var(--color-danger);
+  font-weight: 700;
+  font-size: var(--text-sm);
+}
+
+.checkbox {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border-radius: var(--radius-sm);
+  background: var(--cream-50);
+  border: 1px solid var(--color-border);
+  cursor: pointer;
+}
+
+.checkbox input {
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  accent-color: var(--sage-600);
+  flex: none;
+}
+
+.checkbox > span {
+  display: grid;
+  gap: 2px;
+}

@@ -1,0 +1,35 @@
+{
+  "name": "git-pet",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "test": "node --import ./tests/setup/register.js --test --test-reporter=spec \"tests/**/*.test.js\"",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "node --env-file-if-exists=.env.local scripts/migrate.js",
+    "db:seed": "node --env-file-if-exists=.env.local scripts/seed.js",
+    "dev:session": "node --env-file-if-exists=.env.local scripts/dev-session.js",
+    "smoke": "node --env-file-if-exists=.env.local scripts/smoke-test.js"
+  },
+  "dependencies": {
+    "arctic": "^3.7.0",
+    "drizzle-orm": "^0.45.4",
+    "next": "16.4.6",
+    "pg": "^8.23.1",
+    "react": "19.3.0",
+    "react-dom": "19.3.0"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.5.16",
+    "drizzle-kit": "^0.31.11",
+    "eslint": "^9",
+    "eslint-config-next": "16.4.6"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=20.9.0"
+  }
+}

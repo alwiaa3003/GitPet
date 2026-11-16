@@ -1,0 +1,259 @@
+/* Mochi's animation system. Stepped timing functions keep the motion
+   "pixel-y" instead of smooth tweening. Units inside the SVG are art pixels. */
+
+.mochi {
+  position: relative;
+  flex: none;
+  image-rendering: pixelated;
+}
+
+.mochi svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.figure,
+.tail,
+.wings,
+.shadow {
+  transform-box: view-box;
+}
+
+/* ---- idle: gentle breathing bob + tail sway + blink ---- */
+.idle .figure {
+  animation: bob var(--duration-idle) steps(2, end) infinite;
+}
+
+.idle .tail,
+.happy .tail,
+.playing .tail {
+  transform-origin: 22px 28px;
+  animation: sway 1.6s steps(2, end) infinite;
+}
+
+.wings {
+  transform-origin: 16px 20px;
+  animation: flutter 1.2s steps(2, end) infinite;
+}
+
+.blink {
+  opacity: 0;
+  animation: blink 4.2s steps(1, end) infinite;
+}
+
+/* ---- sleeping: slow breath, drifting Zs ---- */
+.sleeping .figure {
+  transform-origin: 16px 31px;
+  animation: breathe 3.2s steps(2, end) infinite;
+}
+
+.z1,
+.z2 {
+  animation: drift 3s steps(4, end) infinite;
+}
+
+.z2 {
+  animation-delay: 1.5s;
+}
+
+/* ---- happy / playing: hops and hearts ---- */
+.happy .figure {
+  animation: hop 0.9s steps(3, end) infinite;
+}
+
+.playing .figure {
+  transform-origin: 16px 31px;
+  animation: pounce 0.7s steps(3, end) infinite;
+}
+
+.heart1,
+.heart2 {
+  animation: floatUp 1.6s steps(4, end) infinite;
+}
+
+.heart2 {
+  animation-delay: 0.8s;
+}
+
+/* ---- celebrating: big jumps and confetti ---- */
+.celebrating .figure {
+  animation: jump 0.8s steps(4, end) infinite;
+}
+
+.c0,
+.c1,
+.c2 {
+  animation: confetti 1.4s steps(5, end) infinite;
+}
+
+.c1 {
+  animation-delay: 0.45s;
+}
+
+.c2 {
+  animation-delay: 0.9s;
+}
+
+/* ---- feeding: nibbling head-dips beside the bowl ---- */
+.feeding .figure {
+  transform-origin: 16px 31px;
+  animation: nibble 0.5s steps(2, end) infinite;
+}
+
+.bowl {
+  animation: popIn var(--duration-slow) steps(3, end) both;
+}
+
+/* ---- egg: wobble; hatching: shake then flash ---- */
+.egg.idle .figure {
+  transform-origin: 16px 29px;
+  animation: wobble 3.6s steps(1, end) infinite;
+}
+
+.hatching .figure {
+  transform-origin: 16px 29px;
+  animation: shake 0.24s steps(2, end) infinite;
+}
+
+.hatching::after {
+  content: "";
+  position: absolute;
+  inset: 10%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(255 246 214 / 0.95), transparent 70%);
+  animation: flash 1.2s steps(3, end) infinite;
+  pointer-events: none;
+}
+
+/* ---- evolving: glow pulse ---- */
+.evolving .figure {
+  transform-origin: 16px 31px;
+  animation: grow 0.9s steps(3, end) infinite;
+}
+
+.glow {
+  opacity: 0.35;
+  animation: pulse 0.9s steps(3, end) infinite;
+}
+
+.twinkle,
+.twinkleAlt {
+  animation: twinkle 1.8s steps(2, end) infinite;
+}
+
+.twinkleAlt {
+  animation-delay: 0.9s;
+}
+
+@keyframes bob {
+  50% { transform: translateY(-0.6px); }
+}
+
+@keyframes sway {
+  50% { transform: rotate(6deg); }
+}
+
+@keyframes flutter {
+  50% { transform: scaleX(1.06); }
+}
+
+@keyframes blink {
+  0%, 94%, 100% { opacity: 0; }
+  95%, 98% { opacity: 1; }
+}
+
+@keyframes breathe {
+  50% { transform: scaleY(0.97); }
+}
+
+@keyframes drift {
+  0% { transform: translate(24px, 8px); opacity: 0; }
+  25% { opacity: 1; }
+  100% { transform: translate(28px, 0); opacity: 0; }
+}
+
+.z2 {
+  animation-name: drift2;
+}
+
+@keyframes drift2 {
+  0% { transform: translate(27px, 4px); opacity: 0; }
+  25% { opacity: 1; }
+  100% { transform: translate(30px, -3px); opacity: 0; }
+}
+
+@keyframes hop {
+  33% { transform: translateY(-2px); }
+  66% { transform: translateY(0); }
+}
+
+@keyframes pounce {
+  33% { transform: translateX(-1px) scaleY(0.95); }
+  66% { transform: translateX(1px) translateY(-2px); }
+}
+
+@keyframes floatUp {
+  0% { opacity: 0; translate: 0 2px; }
+  30% { opacity: 1; }
+  100% { opacity: 0; translate: 0 -4px; }
+}
+
+@keyframes jump {
+  25% { transform: translateY(-4px); }
+  50% { transform: translateY(-1px); }
+  75% { transform: translateY(-3px); }
+}
+
+@keyframes confetti {
+  0% { translate: 0 -2px; opacity: 1; }
+  100% { translate: 0 10px; opacity: 0; }
+}
+
+@keyframes nibble {
+  50% { transform: translateY(1px) rotate(-3deg); }
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: translateY(2px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes wobble {
+  0%, 70%, 100% { transform: rotate(0); }
+  75% { transform: rotate(-5deg); }
+  80% { transform: rotate(5deg); }
+  85% { transform: rotate(-3deg); }
+}
+
+@keyframes shake {
+  50% { transform: rotate(7deg); }
+}
+
+@keyframes flash {
+  0%, 100% { opacity: 0; }
+  50% { opacity: 1; }
+}
+
+@keyframes grow {
+  50% { transform: scale(1.04); filter: brightness(1.15); }
+}
+
+@keyframes pulse {
+  50% { opacity: 0.7; }
+}
+
+@keyframes twinkle {
+  50% { opacity: 0.2; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mochi *,
+  .mochi::after {
+    animation: none !important;
+  }
+
+  .blink {
+    opacity: 0;
+  }
+}

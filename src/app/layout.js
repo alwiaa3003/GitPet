@@ -7,7 +7,7 @@ const nunito = Nunito({ variable: "--font-nunito", subsets: ["latin"], weight: [
 const jetbrains = JetBrains_Mono({ variable: "--font-jetbrains", subsets: ["latin"], weight: ["400", "600"] });
 
 export const metadata = {
-  title: { default: `${siteConfig.name} — your coding companion`, template: `%s · ${siteConfig.name}` },
+  title: { default: siteConfig.name, template: `%s · ${siteConfig.name}` },
   description: siteConfig.description,
   applicationName: siteConfig.name,
 };

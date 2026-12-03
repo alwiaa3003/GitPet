@@ -1,5 +1,7 @@
 # GitPet
 
+**Live demo:** https://gitpet-omega.vercel.app
+
 **Your code keeps it alive. Your streak helps it grow.**
 
 GitPet is a GitHub-powered virtual pet. Connect your GitHub account and meet **Mochi**, an original pixel-art cat that hatches, grows and evolves with your contribution streak. GitPet reads your contribution calendar through the GitHub GraphQL API, calculates streaks in your own time zone, and turns them into evolution stages, moods and achievements. It also teaches you how that GraphQL works, and gives you a live SVG card for your GitHub profile README.
